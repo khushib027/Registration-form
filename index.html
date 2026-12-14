@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102a43">
+    <title>Course Registration | Northstar Academy</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <main class="page-shell">
+        <aside class="intro-panel" aria-label="Registration information">
+            <a class="brand" href="#" aria-label="Northstar Academy home">
+                <span class="brand-mark" aria-hidden="true">N</span>
+                <span>northstar<span class="brand-light"> academy</span></span>
+            </a>
+
+            <div class="intro-copy">
+                <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+                <h1>Make room for<br><em>what’s next.</em></h1>
+                <p class="intro-text">
+                    Build practical skills, explore new ideas, and take the next step
+                    in your learning journey.
+                </p>
+                <div class="perk-list">
+                    <div class="perk"><span class="perk-icon">✦</span> Learn at your own pace</div>
+                    <div class="perk"><span class="perk-icon">✦</span> Courses built for real-world skills</div>
+                    <div class="perk"><span class="perk-icon">✦</span> Get started in just a few minutes</div>
+                </div>
+            </div>
+
+            <div class="panel-footer">
+                <span class="footer-dot"></span>
+                Applications are open for the upcoming term
+            </div>
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+        </aside>
+
+        <section class="form-panel" aria-labelledby="form-title">
+            <div class="form-wrap">
+                <div class="mobile-brand">
+                    <span class="brand-mark">N</span>
+                    <span>northstar academy</span>
+                </div>
+
+                <div class="form-heading">
+                    <p class="step-label"><span>01</span> &nbsp; APPLICATION FORM</p>
+                    <h2 id="form-title">Let’s get to know you.</h2>
+                    <p class="form-subtitle">Share a few details to begin your application.</p>
+                </div>
+
+                <form id="regForm" action="submit.php" method="POST" novalidate>
+                    <div class="field-row">
+                        <div class="form-group">
+                            <label for="fullname">Full name <span class="required">*</span></label>
+                            <input type="text" id="fullname" name="fullname"
+                                   placeholder="e.g. ABC" autocomplete="name" required>
+                            <span class="error" id="nameError" aria-live="polite"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email address <span class="required">*</span></label>
+                            <input type="email" id="email" name="email"
+                                   placeholder="abc@example.com" autocomplete="email" required>
+                            <span class="error" id="emailError" aria-live="polite"></span>
+                        </div>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="form-group">
+                            <label for="phone">Phone number <span class="required">*</span></label>
+                            <div class="phone-wrap">
+                                <span class="phone-prefix">+91</span>
+                                <input type="tel" id="phone" name="phone"
+                                       placeholder="9876543210" inputmode="numeric"
+                                       autocomplete="tel-national" maxlength="10" required>
+                            </div>
+                            <span class="error" id="phoneError" aria-live="polite"></span>
+                        </div>
+
+                        <fieldset class="form-group gender-field">
+                            <legend>Gender <span class="required">*</span></legend>
+                            <div class="choice-row">
+                                <label class="choice">
+                                    <input type="radio" name="gender" value="Male" checked>
+                                    <span>Male</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="radio" name="gender" value="Female">
+                                    <span>Female</span>
+                                </label>
+                                <label class="choice">
+                                    <input type="radio" name="gender" value="Other">
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="course">Course of interest <span class="required">*</span></label>
+                        <div class="select-wrap">
+                            <select id="course" name="course" required>
+                                <option value="">Choose the course you’re interested in</option>
+                                <option value="Web Technologies">Web Technologies</option>
+                                <option value="Computer Networks">Computer Networks</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                            </select>
+                            <span class="select-arrow" aria-hidden="true">⌄</span>
+                        </div>
+                        <span class="error" id="courseError" aria-live="polite"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Your address <span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="3"
+                                  placeholder="City, state, and any other relevant details"
+                                  autocomplete="street-address" required></textarea>
+                        <span class="error" id="addressError" aria-live="polite"></span>
+                    </div>
+
+                    <p class="privacy-note">
+                        <span aria-hidden="true">⌑</span>
+                        Your details will only be used to process this application.
+                    </p>
+
+                    <button type="submit" id="submitBtn">
+                        <span>Submit my application</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                    <p class="required-note"><span class="required">*</span> Required fields</p>
+                </form>
+
+                <footer class="form-footer">
+                    © 2026 Northstar Academy <span>•</span> Learn something that moves you.
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        $(function () {
+            $('#regForm').on('submit', function (e) {
+                let valid = true;
+                $('.error').text('');
+
+                const name = $('#fullname').val().trim();
+                const email = $('#email').val().trim();
+                const phone = $('#phone').val().trim();
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+                if (!name) {
+                    $('#nameError').text('Please enter your full name.');
+                    valid = false;
+                }
+
+                if (!emailPattern.test(email)) {
+                    $('#emailError').text('Enter a valid email address.');
+                    valid = false;
+                }
+
+                if (!/^[0-9]{10}$/.test(phone)) {
+                    $('#phoneError').text('Enter a 10-digit mobile number.');
+                    valid = false;
+                }
+
+                if (!$('#course').val()) {
+                    $('#courseError').text('Please choose a course.');
+                    valid = false;
+                }
+
+                if (!$('#address').val().trim()) {
+                    $('#addressError').text('Please enter your address.');
+                    valid = false;
+                }
+
+                if (!valid) {
+                    e.preventDefault();
+
+                    const firstError = $('.error').filter(function () {
+                        return $(this).text();
+                    }).first();
+
+                    firstError.closest('.form-group')
+                        .find('input, select, textarea')
+                        .first()
+                        .trigger('focus');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
